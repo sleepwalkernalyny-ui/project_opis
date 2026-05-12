@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс "Разработка веб-сайтов" | ВГАУ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ШАПКА */
+        header {
+            background: linear-gradient(135deg, #1a472a 0%, #0d2818 100%);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .logo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .institution {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        /* НАВИГАЦИЯ */
+        nav {
+            background-color: #2c3e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            display: inline-block;
+            padding: 15px 0;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            border-bottom-color: #ffd700;
+            color: #ffd700;
+        }
+
+        /* ОСНОВНОЕ СОДЕРЖИМОЕ */
+        main {
+            min-height: calc(100vh - 250px);
+            padding: 40px 0;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #e8f0e8 0%, #d4e4d4 100%);
+            padding: 50px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            color: #1a472a;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #2c3e2f;
+        }
+
+        /* КАРТОЧКИ */
+        .course-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .info-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-card h3 {
+            font-size: 24px;
+            color: #1a472a;
+            margin-bottom: 15px;
+        }
+
+        /* ПРЕВЬЮ ЛЕКЦИЙ */
+        .lecture-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+        }
+
+        .lecture-preview h2 {
+            color: #1a472a;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #1a472a;
+        }
+
+        .preview-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .preview-item {
+            display: flex;
+            gap: 20px;
+            padding: 15px;
+            border-radius: 12px;
+            background: #f9fafb;
+        }
+
+        .preview-number {
+            width: 40px;
+            height: 40px;
+            background: #1a472a;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .preview-item h4 {
+            color: #1a472a;
+            margin-bottom: 5px;
+        }
+
+        /* КНОПКИ */
+        .cta-section {
+            text-align: center;
+            padding: 50px;
+            background: linear-gradient(135deg, #1a472a, #0d2818);
+            color: white;
+            border-radius: 20px;
+        }
+
+        .cta-section h3 {
+            font-size: 28px;
+            margin-bottom: 25px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #ffd700;
+            color: #1a472a;
+        }
+
+        .btn-primary:hover {
+            background: #ffed4a;
+            transform: scale(1.05);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid #ffd700;
+        }
+
+        .btn-secondary:hover {
+            background: #ffd700;
+            color: #1a472a;
+        }
+
+        /* ПОДВАЛ */
+        footer {
+            background: #1a1a2e;
+            color: #ccc;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-info {
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .footer-copyright {
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+        }
+
+        /* АДАПТАЦИЯ */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .institution {
+                text-align: center;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+            }
+            
+            .hero {
+                padding: 30px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 28px;
+            }
+            
+            .course-info {
+                grid-template-columns: 1fr;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .preview-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Разработка веб-сайтов</h1>
+                    <p>Курс лекций и лабораторных работ</p>
+                </div>
+                <div class="institution">
+                    <p>Воронежский ГАУ</p>
+                    <p>Кафедра информационного обеспечения</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="lectures.html">Лекции</a></li>
+                <li><a href="labs.html">Лабораторные работы</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="hero">
+                <h2>Добро пожаловать на курс</h2>
+                <p>«Обучение пользователей информационных систем»</p>
+                <p>Тема: <strong>Разработка веб-сайтов</strong></p>
+            </div>
+
+            <div class="course-info">
+                <div class="info-card">
+                    <h3>📚 6 лекций</h3>
+                    <p>От основ веб-технологий до размещения сайта в интернете</p>
+                </div>
+                <div class="info-card">
+                    <h3>💻 8 практических работ</h3>
+                    <p>Создание HTML-страниц, таблиц, форм и работа с конструкторами</p>
+                </div>
+                <div class="info-card">
+                    <h3>🎯 Цель курса</h3>
+                    <p>Изучить технологии веб-разработки и создать собственный сайт</p>
+                </div>
+            </div>
+
+            <div class="lecture-preview">
+                <h2>Содержание курса</h2>
+                <div class="preview-list">
+                    <div class="preview-item">
+                        <span class="preview-number">1</span>
+                        <div>
+                            <h4>Веб-технологии. От гипертекста к веб-ресурсам</h4>
+                            <p>Эволюция веб-разработки, фундаментальные компоненты WWW</p>
+                        </div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-number">2</span>
+                        <div>
+                            <h4>Классификация сайтов и этапы разработки</h4>
+                            <p>Типы сайтов, жизненный цикл проекта</p>
+                        </div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-number">3</span>
+                        <div>
+                            <h4>Основы HTML</h4>
+                            <p>Теги, структура документа, ссылки, списки, формы</p>
+                        </div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-number">4</span>
+                        <div>
+                            <h4>Основы CSS</h4>
+                            <p>Селекторы, свойства, каскадирование, наследование</p>
+                        </div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-number">5</span>
+                        <div>
+                            <h4>Платформы для разработки сайтов</h4>
+                            <p>CMS и конструкторы: WordPress, Tilda, 1С Битрикс</p>
+                        </div>
+                    </div>
+                    <div class="preview-item">
+                        <span class="preview-number">6</span>
+                        <div>
+                            <h4>Размещение сайта в интернете</h4>
+                            <p>Домены, хостинг, DNS, публикация сайта</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cta-section">
+                <h3>Начните изучение прямо сейчас</h3>
+                <div class="cta-buttons">
+                    <a href="lectures.html" class="btn btn-primary">📖 Перейти к лекциям</a>
+                    <a href="labs.html" class="btn btn-secondary">🖥️ Перейти к лабораторным работам</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    
+                    <p>ФГБОУ ВО «Воронежский государственный аграрный университет имени императора Петра I»</p>
+                    <p>Кафедра информационного обеспечения и моделирования агроэкономических систем</p>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2025-2026 | Студент: Лобастова Т.А., ЭФ-4-9</p>
+                    <p>Все материалы предназначены для образовательных целей</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
