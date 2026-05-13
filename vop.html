@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контроль знаний | Разработка веб-сайтов</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a472a 0%, #0d2818 100%);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .logo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .institution {
+            text-align: right;
+            font-size: 14px;
+        }
+
+        nav {
+            background-color: #2c3e2f;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            padding: 0;
+        }
+
+        .nav-menu li a {
+            display: inline-block;
+            padding: 15px 0;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 3px solid transparent;
+        }
+
+        .nav-menu li a:hover, .nav-menu li a.active {
+            border-bottom-color: #ffd700;
+            color: #ffd700;
+        }
+
+        main {
+            min-height: calc(100vh - 250px);
+            padding: 40px 0;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .page-header h2 {
+            font-size: 32px;
+            color: #1a472a;
+            margin-bottom: 10px;
+        }
+
+        .test-container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .question-card {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-left: 5px solid #1a472a;
+        }
+
+        .question-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #1a472a;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .options {
+            list-style: none;
+            padding-left: 20px;
+        }
+
+        .options li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .options input[type="checkbox"],
+        .options input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .options label {
+            cursor: pointer;
+            color: #555;
+        }
+
+        .text-answer input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .answers-section {
+            background: #e8f0e8;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .answers-section.show {
+            display: block;
+        }
+
+        .answer-item {
+            margin-bottom: 15px;
+            padding: 10px;
+            background: white;
+            border-radius: 10px;
+        }
+
+        .answer-item.correct {
+            border-left: 4px solid #28a745;
+        }
+
+        .answer-item.wrong {
+            border-left: 4px solid #dc3545;
+        }
+
+        .your-answer {
+            color: #dc3545;
+        }
+
+        .right-answer {
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn-primary {
+            background: #1a472a;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0d2818;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background: #ffd700;
+            color: #1a472a;
+        }
+
+        .btn-secondary:hover {
+            background: #ffed4a;
+        }
+
+        .btn-reset {
+            background: #6c757d;
+            color: white;
+        }
+
+        .score {
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: #1a472a;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #e8f0e8;
+            border-radius: 12px;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: #ccc;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-info {
+            margin-bottom: 20px;
+        }
+
+        .footer-info p {
+            margin-bottom: 5px;
+            font-size: 13px;
+        }
+
+        .footer-copyright {
+            padding-top: 20px;
+            border-top: 1px solid #333;
+            font-size: 12px;
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .institution {
+                text-align: center;
+            }
+            .nav-menu {
+                flex-direction: column;
+                align-items: center;
+                gap: 0;
+            }
+            .question-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>Разработка веб-сайтов</h1>
+                    <p>Курс лекций и лабораторных работ</p>
+                </div>
+                <div class="institution">
+                    <p>Воронежский ГАУ</p>
+                    <p>Кафедра информационного обеспечения</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="lectures.html">Лекции</a></li>
+                <li><a href="labs.html">Лабораторные работы</a></li>
+                <li><a href="vop.html" class="active">Контроль знаний</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <div class="page-header">
+                <h2>📋 Контроль знаний</h2>
+                <p>Проверьте свои знания по курсу «Разработка веб-сайтов»</p>
+                <p>Всего вопросов: <strong id="total-questions">0</strong></p>
+            </div>
+
+            <div class="test-container" id="test-container"></div>
+
+            <div class="buttons">
+                <button class="btn btn-primary" onclick="checkAnswers()">✅ Проверить ответы</button>
+                <button class="btn btn-secondary" onclick="showAnswers()">📖 Показать правильные ответы</button>
+                <button class="btn btn-reset" onclick="resetAnswers()">🔄 Сбросить все ответы</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <p>ФГБОУ ВО «Воронежский государственный аграрный университет имени императора Петра I»</p>
+                    <p>Кафедра информационного обеспечения и моделирования агроэкономических систем</p>
+                </div>
+                <div class="footer-copyright">
+                    <p>© 2025-2026 | Студент: Лобастова Т.А., ЭФ-4-9</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const questions = [
+            // Лекция 1
+            {
+                text: "Назовите фундаментальные компоненты WWW, предложенных Тимом Бернерсом-Ли.",
+                type: "checkbox",
+                options: ["URL", "HTTP", "HTML", "FTP"],
+                correct: [0, 1, 2],
+                correctText: ["URL", "HTTP", "HTML"]
+            },
+            {
+                text: "В чём заключается ключевое архитектурное различие между статическим и динамическим подходами с точки зрения генерации HTML-кода?",
+                type: "radio",
+                options: [
+                    "При статическом подходе HTML-код заранее сохранён в файле и отдаётся сервером \"как есть\". При динамическом подходе HTML-код генерируется сервером в момент запроса.",
+                    "При статическом подходе HTML-код генерируется на стороне клиента с помощью JavaScript, а при динамическом — HTML создаётся заранее.",
+                    "Статические ресурсы используют XML для хранения данных, а динамические — JSON."
+                ],
+                correct: [0],
+                correctText: ["При статическом подходе HTML-код заранее сохранён в файле и отдаётся сервером \"как есть\". При динамическом подходе HTML-код генерируется сервером в момент запроса."]
+            },
+            {
+                text: "Какая технология асинхронного обмена данными с серверами? (Напишите аббревиатуру заглавными буквами)",
+                type: "text",
+                correct: ["AJAX"],
+                correctText: ["AJAX"]
+            },
+            {
+                text: "Какие JavaScript-фреймворки наиболее повлияли на современную разработку?",
+                type: "checkbox",
+                options: ["Angular", "React", "Vue", "jQuery", "Backbone.js", "Ember.js"],
+                correct: [0, 1, 2],
+                correctText: ["Angular", "React", "Vue"]
+            },
+            {
+                text: "Web 1.0 (статических сайтов) сформировала базовые компетенции в области HTML, CSS и UX. Какое утверждение верно?",
+                type: "radio",
+                options: [
+                    "Любой фреймворк всё равно генерирует HTML. Понимание работы браузера критически важно для оптимизации.",
+                    "Понимание статической природы HTML не нужно в современной разработке, потому что React всё заменяет.",
+                    "Понимание статического HTML помогает только при использовании библиотеки jQuery."
+                ],
+                correct: [0],
+                correctText: ["Любой фреймворк всё равно генерирует HTML. Понимание работы браузера критически важно для оптимизации."]
+            },
+
+            // Лекция 2
+            {
+                text: "… - это информация, представленная в определенном виде, которая располагается на Web-сервере и имеет свое имя (адрес)?",
+                type: "text",
+                correct: ["Web-сайт", "Веб-сайт", "Сайт"],
+                correctText: ["Web-сайт (веб-сайт)"]
+            },
+            {
+                text: "Что должно находиться в HTML-коде страницы?",
+                type: "checkbox",
+                options: ["Текст + HTML код", "Графика", "Аудио", "Видео"],
+                correct: [0, 1, 2, 3],
+                correctText: ["Текст + HTML код", "Графика", "Аудио", "Видео"]
+            },
+            {
+                text: "Назовите основные классификационные признаки сайтов.",
+                type: "checkbox",
+                options: [
+                    "По отношению к посетителю",
+                    "По физическому расположению",
+                    "По природе содержимого",
+                    "По доступности сервисов",
+                    "По схеме представления информации"
+                ],
+                correct: [0, 1, 2, 3, 4],
+                correctText: ["По отношению к посетителю", "По физическому расположению", "По природе содержимого", "По доступности сервисов", "По схеме представления информации"]
+            },
+            {
+                text: "Какие выделяют этапы разработки сайтов?",
+                type: "radio",
+                options: [
+                    "планирование, реализация, тестирование, публикация, рекламирование, сопровождение",
+                    "покупка домена, установка CMS, написание контента, получение SSL",
+                    "регистрация хостинга, установка WordPress, выбор темы, SEO"
+                ],
+                correct: [0],
+                correctText: ["планирование, реализация, тестирование, публикация, рекламирование, сопровождение"]
+            },
+
+            // Лекция 3
+            {
+                text: "Какие обязательные теги должны быть в любом HTML-документе? Напишите порядок через стрелку →",
+                type: "text",
+                correct: ["html → head → title → title → head → body → body → html"],
+                correctText: ["html → head → title → /title → /head → body → /body → /html"]
+            },
+            {
+                text: "Для чего нужен тег title и где он располагается?",
+                type: "radio",
+                options: [
+                    "Задаёт имя документа. Располагается внутри head. Текст во вкладке браузера.",
+                    "Для всплывающей подсказки. Располагается внутри body.",
+                    "Задаёт заголовок страницы. Располагается внутри header.",
+                    "Для ключевых слов. Располагается внутри footer."
+                ],
+                correct: [0],
+                correctText: ["Задаёт имя документа. Располагается внутри head. Текст во вкладке браузера."]
+            },
+            {
+                text: "Чем отличается тег checkbox от radio?",
+                type: "radio",
+                options: [
+                    "checkbox — несколько вариантов, radio — один вариант из группы.",
+                    "checkbox — для файлов, radio — для пароля.",
+                    "checkbox — для даты, radio — для текста.",
+                    "checkbox — один вариант, radio — несколько."
+                ],
+                correct: [0],
+                correctText: ["checkbox — несколько вариантов, radio — один вариант из группы."]
+            },
+            {
+                text: "Что такое относительная ссылка? Чем она отличается от абсолютной?",
+                type: "radio",
+                options: [
+                    "Относительная ссылка указывает путь внутри того же сайта, абсолютная — полный адрес с http:// и доменом",
+                    "Относительная ссылка — это ссылка, которая открывается в новой вкладке браузера, абсолютная ссылка — которая открывается в той же вкладке.",
+                ],
+                correct: [0, 1],
+                correctText: ["Относительная ссылка указывает путь внутри того же сайта, абсолютная — полный адрес с http:// и доменом"]
+            },
+            {
+                text: "Для чего используются теги fieldset и legend?",
+                type: "checkbox",
+                options: [
+                    "fieldset рисует рамку вокруг группы элементов",
+                    "legend пишет подпись к этой рамке",
+                    "fieldset пишет подпись к рамке",
+                    "legend рисует рамку вокруг элементов"
+                ],
+                correct: [0, 1],
+                correctText: ["fieldset рисует рамку вокруг группы элементов", "legend пишет подпись к этой рамке"]
+            },
+            {
+                text: "Какое утверждение об атрибутах тега body верно?",
+                type: "radio",
+                options: [
+                    "bgcolor — цвет фона, text — цвет текста, link — непросмотренные ссылки, vlink — просмотренные, alink — активная ссылка.",
+                    "bgcolor — цвет текста, text — цвет фона, link — все ссылки.",
+                    "Атрибуты body не влияют на цвета.",
+                    "bgcolor — цвет рамки, text — цвет заголовков."
+                ],
+                correct: [0],
+                correctText: ["bgcolor — цвет фона, text — цвет текста, link — непросмотренные ссылки, vlink — просмотренные, alink — активная ссылка."]
+            },
+            {
+                text: "Сколько уровней заголовков в HTML и порядок их значимости?",
+                type: "radio",
+                options: [
+                    "6 уровней: от h1 (самый важный) до h6 (наименее важный).",
+                    "3 уровня: h1 (маленький), h2 (средний), h3 (большой).",
+                    "4 уровня: h1 (меню), h2 (подвал), h3 (панель), h4 (остальное).",
+                    "Бесконечно: от h1 до h999."
+                ],
+                correct: [0],
+                correctText: ["6 уровней: от h1 (самый важный) до h6 (наименее важный)."]
+            },
+            {
+                text: "Чем отличаются текстовые ссылки от графических?",
+                type: "radio",
+                options: [
+                    "Текстовые — подчёркнутые слова. Графические не подчёркиваются, вокруг них можно сделать рамку.",
+                    "Текстовые — только внутри сайта, графические — только внешние.",
+                    "Текстовые не могут быть ссылками, графические всегда ссылки.",
+                    "Текстовые — синие, графические — чёрно-белые."
+                ],
+                correct: [0],
+                correctText: ["Текстовые — подчёркнутые слова. Графические не подчёркиваются, вокруг них можно сделать рамку."]
+            },
+            {
+                text: "Какое назначение у тега select?",
+                type: "radio",
+                options: [
+                    "Создание выпадающего списка, когда много опций.",
+                    "Ввод многострочного текста.",
+                    "Кнопка отправки формы.",
+                    "Группировка элементов формы."
+                ],
+                correct: [0],
+                correctText: ["Создание выпадающего списка, когда много опций."]
+            },
+
+            // Лекция 4 (CSS)
+            {
+                text: "… - это язык для оформления веб-страниц. Он нужен, чтобы менять цвета, шрифты, расположение элементов. ",
+                type: "text",
+                correct: ["CSS"],
+                correctText: ["CSS"]
+            },
+            {
+                text: "Какой символ ставится перед именем класса в селекторе?",
+                type: "text",
+                correct: ["Точка", "."],
+                correctText: ["Точка (.)"]
+            },
+            {
+                text: "Что делает этот CSS-код? p { color: blue; }",
+                type: "radio",
+                options: [
+                    "Весь текст внутри тега p станет синим.",
+                    "Часть текста внутри тега p станет красным.",
+                    "Весь текст внутри тега p станет красным.",
+                    "Часть текста внутри тега p станет синим."
+                ],
+                correct: [0],
+                correctText: ["Весь текст внутри тега p станет синим."]
+            },
+            {
+                text: "Каким тегом подключают внешний CSS-файл?",
+                type: "text",
+                correct: ["link", "<link>"],
+                correctText: ["link"]
+            },
+            {
+                text: "Если свойство задано в двух правилах для одного элемента, какое применится?",
+                type: "radio",
+                options: ["То, что ниже по коду", "То, что выше по коду"],
+                correct: [0],
+                correctText: ["То, что ниже по коду"]
+            },
+            {
+                text: "Как работают селекторы по тегам и классам?",
+                type: "radio",
+                options: [
+                    "По тегам — ко всем тегам. По классам — только к элементам с указанным class.",
+                    "По тегам — только к первому тегу. По классам — ко всем тегам.",
+                    "По тегам — к элементам с id. По классам — только к изображениям.",
+                    "По тегам — с точкой. По классам — без точки."
+                ],
+                correct: [0],
+                correctText: ["По тегам — ко всем тегам. По классам — только к элементам с указанным class."]
+            },
+            {
+                text: "Что такое наследование в CSS?",
+                type: "radio",
+                options: [
+                    "Передача свойств от родителя потомкам.",
+                    "Копирование CSS-кода из одного файла в другой.",
+                    "Передача свойств от потомков родителю.",
+                    "Наследования в CSS нет."
+                ],
+                correct: [0],
+                correctText: ["Передача свойств от родителя потомкам."]
+            },
+
+            // Лекция 5 (CMS)
+            {
+                text: "Какая CMS самая популярная в мире?",
+                type: "radio",
+                options: ["WordPress", "Joomla!", "1С-Битрикс", "Drupal"],
+                correct: [0],
+                correctText: ["WordPress"]
+            },
+            {
+                text: "Какая платформа подойдёт для создания лендинга человеку без технических навыков?",
+                type: "text",
+                correct: ["Tilda", "Тильда"],
+                correctText: ["Tilda"]
+            },
+
+            // Лекция 6 (Хостинг и домены)
+            {
+                text: "Чем отличается домен от сайта?",
+                type: "radio",
+                options: [
+                    "Сайт — файлы и страницы. Домен — адрес сайта.",
+                    "Домен — физический сервер, сайт — одна страница.",
+                    "Это одно и то же, просто синонимы."
+                ],
+                correct: [0],
+                correctText: ["Сайт — это сами файлы и страницы. Домен — это адрес сайта в интернете."]
+            },
+            {
+                text: "Что такое хостинг?",
+                type: "radio",
+                options: [
+                    "Площадка (сервер), где хранятся файлы сайта.",
+                    "Программа для создания сайтов.",
+                    "Доменное имя сайта."
+                ],
+                correct: [0],
+                correctText: ["Хостинг — это площадка (сервер), где хранятся файлы сайта."]
+            },
+            {
+                text: "Какие серверы превращают доменное имя в IP-адрес? (Аббревиатура)",
+                type: "text",
+                correct: ["DNS"],
+                correctText: ["DNS"]
+            }
+        ];
+
+        let userAnswers = {};
+
+        function saveAnswer(questionId, value) {
+            userAnswers[questionId] = value;
+        }
+
+        function getAnswer(questionId) {
+            return userAnswers[questionId] !== undefined ? userAnswers[questionId] : null;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('test-container');
+            container.innerHTML = '';
+            
+            questions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-card';
+                
+                questionDiv.innerHTML = `
+                    <div class="question-title">Вопрос ${index + 1}</div>
+                    <div class="question-text">${q.text}</div>
+                    <div class="options" id="options-${index}"></div>
+                    <div class="answers-section" id="answers-${index}"></div>
+                `;
+                container.appendChild(questionDiv);
+                
+                const optionsContainer = document.getElementById(`options-${index}`);
+                const savedAnswer = getAnswer(index);
+                
+                if (q.type === 'radio') {
+                    q.options.forEach((opt, optIndex) => {
+                        const isChecked = (savedAnswer === optIndex);
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <input type="radio" name="q${index}" value="${optIndex}" id="q${index}_${optIndex}" ${isChecked ? 'checked' : ''}>
+                            <label for="q${index}_${optIndex}">${opt}</label>
+                        `;
+                        optionsContainer.appendChild(li);
+                        
+                        const input = li.querySelector('input');
+                        input.addEventListener('change', () => {
+                            if (input.checked) saveAnswer(index, optIndex);
+                        });
+                    });
+                } 
+                else if (q.type === 'checkbox') {
+                    q.options.forEach((opt, optIndex) => {
+                        const isChecked = savedAnswer && Array.isArray(savedAnswer) && savedAnswer.includes(optIndex);
+                        const li = document.createElement('li');
+                        li.innerHTML = `
+                            <input type="checkbox" name="q${index}" value="${optIndex}" id="q${index}_${optIndex}" ${isChecked ? 'checked' : ''}>
+                            <label for="q${index}_${optIndex}">${opt}</label>
+                        `;
+                        optionsContainer.appendChild(li);
+                        
+                        const input = li.querySelector('input');
+                        input.addEventListener('change', () => {
+                            let current = getAnswer(index) || [];
+                            if (input.checked) {
+                                current.push(optIndex);
+                            } else {
+                                current = current.filter(v => v !== optIndex);
+                            }
+                            saveAnswer(index, current);
+                        });
+                    });
+                } 
+                else if (q.type === 'text') {
+                    const div = document.createElement('div');
+                    div.className = 'text-answer';
+                    div.innerHTML = `<input type="text" placeholder="Введите ваш ответ..." id="text-${index}" value="${savedAnswer || ''}">`;
+                    optionsContainer.appendChild(div);
+                    
+                    const textInput = document.getElementById(`text-${index}`);
+                    textInput.addEventListener('input', () => {
+                        saveAnswer(index, textInput.value.trim());
+                    });
+                }
+            });
+            
+            document.getElementById('total-questions').textContent = questions.length;
+        }
+
+        function checkAnswers() {
+            let score = 0;
+            
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const userAnswer = getAnswer(i);
+                let isCorrect = false;
+                
+                if (q.type === 'radio') {
+                    isCorrect = (userAnswer !== null && q.correct.includes(userAnswer));
+                    if (isCorrect) score++;
+                } 
+                else if (q.type === 'checkbox') {
+                    if (userAnswer && Array.isArray(userAnswer) && userAnswer.length === q.correct.length) {
+                        const sortedUser = [...userAnswer].sort();
+                        const sortedCorrect = [...q.correct].sort();
+                        isCorrect = sortedUser.every((val, idx) => val === sortedCorrect[idx]);
+                        if (isCorrect) score++;
+                    }
+                } 
+                else if (q.type === 'text') {
+                    if (userAnswer) {
+                        const normalizedUser = userAnswer.toLowerCase().trim();
+                        isCorrect = q.correct.some(c => normalizedUser === c.toLowerCase());
+                        if (isCorrect) score++;
+                    }
+                }
+                
+                showQuestionResult(i, userAnswer, isCorrect);
+            }
+            
+            showScore(score);
+        }
+
+        function showQuestionResult(questionId, userAnswer, isCorrect) {
+            const answersDiv = document.getElementById(`answers-${questionId}`);
+            const q = questions[questionId];
+            
+            let userAnswerText = '';
+            if (q.type === 'radio') {
+                userAnswerText = (userAnswer !== null && userAnswer !== undefined) ? q.options[userAnswer] : 'Не выбран';
+            } else if (q.type === 'checkbox') {
+                if (userAnswer && Array.isArray(userAnswer) && userAnswer.length > 0) {
+                    userAnswerText = userAnswer.map(i => q.options[i]).join(', ');
+                } else {
+                    userAnswerText = 'Не выбрано';
+                }
+            } else {
+                userAnswerText = userAnswer || 'Не введён';
+            }
+            
+            const rightAnswerText = Array.isArray(q.correctText) ? q.correctText.join(', ') : q.correctText;
+            
+            answersDiv.innerHTML = `
+                <h4>📌 Результат:</h4>
+                <div class="answer-item ${isCorrect ? 'correct' : 'wrong'}">
+                    <p><strong>Ваш ответ:</strong> <span class="your-answer">${escapeHtml(userAnswerText)}</span></p>
+                    <p><strong>Правильный ответ:</strong> <span class="right-answer">${escapeHtml(rightAnswerText)}</span></p>
+                </div>
+            `;
+            answersDiv.classList.add('show');
+        }
+
+        function escapeHtml(text) {
+            if (!text) return text;
+            return text.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        function showScore(score) {
+            let scoreDiv = document.querySelector('.score');
+            if (scoreDiv) scoreDiv.remove();
+            
+            const container = document.querySelector('.test-container');
+            const newScoreDiv = document.createElement('div');
+            newScoreDiv.className = 'score';
+            newScoreDiv.innerHTML = `🎯 Ваш результат: ${score} из ${questions.length} (${Math.round(score/questions.length*100)}%)`;
+            container.insertBefore(newScoreDiv, container.firstChild);
+        }
+
+        function showAnswers() {
+            for (let i = 0; i < questions.length; i++) {
+                const q = questions[i];
+                const rightAnswerText = Array.isArray(q.correctText) ? q.correctText.join(', ') : q.correctText;
+                const answersDiv = document.getElementById(`answers-${i}`);
+                answersDiv.innerHTML = `
+                    <h4>📖 Правильный ответ:</h4>
+                    <div class="answer-item correct">
+                        <p><strong>${escapeHtml(rightAnswerText)}</strong></p>
+                    </div>
+                `;
+                answersDiv.classList.add('show');
+            }
+        }
+
+        function resetAnswers() {
+            userAnswers = {};
+            renderQuestions();
+        }
+
+        document.addEventListener('DOMContentLoaded', renderQuestions);
+    </script>
+</body>
+</html>
